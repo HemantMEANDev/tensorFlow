@@ -2488,6 +2488,11 @@ void MakeDebugOptionsFlags(std::vector<tsl::Flag>* flag_list,
       debug_options->xla_gpu_experimental_use_autotuner_pass(),
       "If true, use the AutotunerPass to autotune fusions, instead of the "
       "gemm_fusion_autotuner."));
+  flag_list->push_back(
+      tsl::Flag("xla_gpu_nanny_check",
+                bool_setter_for(&DebugOptions::set_xla_gpu_nanny_check),
+                debug_options->xla_gpu_nanny_check(),
+                "Enable checks for unstable reductions in HLO computations."));
 }  // NOLINT(readability/fn_size)
 
 // Allocates flag_values and flag_objects; this function must not be called more
